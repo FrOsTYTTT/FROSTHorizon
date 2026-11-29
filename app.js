@@ -54,7 +54,8 @@ searchForm.addEventListener("submit", async (event) => {
   const query = searchInput.value.trim();
   if (!query) return;
 
-  resultsTitle.textContent = query;
+  resultsTitle.textContent = `Search results for ${query}`;
+  document.body.classList.add("search-active");
   resultsSection.hidden = false;
   resultsList.replaceChildren();
   showNotice("Searching the web…");
