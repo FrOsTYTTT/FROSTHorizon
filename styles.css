@@ -123,3 +123,15 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:0;hei
  .overview-text{font-size:13px;line-height:1.42}
  .result-snippet{font-size:12px;line-height:1.4}
 }
+/* Official FROSTGPT knowledge card shown for FROSTGPT/FROSTAI searches. */
+.project-card{margin:0 0 20px;padding:18px 20px;border:1px solid #3b6283;border-radius:15px;background:linear-gradient(125deg,#142d49 0%,#101b2d 72%);box-shadow:0 10px 30px #0003}
+.project-card-kicker{display:flex;align-items:center;gap:8px;margin-bottom:13px;color:#9edcf0;font-size:10px;font-weight:700;letter-spacing:1.1px}
+.project-card-main{display:flex;align-items:flex-start;gap:15px}
+.project-card-mark{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:1px solid #527ba0;border-radius:14px;background:#193958;color:#a9eaff;font-size:25px;font-weight:700}
+.project-card-copy h1{margin:0 0 3px;font:600 23px/1.2 'Fredoka',sans-serif;letter-spacing:-.5px}
+.project-card-subtitle{margin:0 0 8px;color:#a9c6e2;font-size:12px}
+.project-card-description{max-width:680px;margin:0;color:#d1deec;font-size:13px;line-height:1.48}
+.project-card-links{display:flex;flex-wrap:wrap;gap:8px 17px;margin-top:13px}
+.project-card-links a{color:#91d7ff;font-size:12px;font-weight:600}
+.project-card-links a:hover{text-decoration:underline}
+@media(max-width:520px){.project-card{padding:15px}.project-card-main{gap:11px}.project-card-mark{flex-basis:40px;width:40px;height:40px}.project-card-copy h1{font-size:20px}.project-card-links{gap:8px 12px}}
