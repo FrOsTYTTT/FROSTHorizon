@@ -14,7 +14,7 @@ function json(data, status = 200) {
 }
 
 function isFrostProjectQuery(query) {
-  return /\\bfrost\\s*(?:gpt|ai)\\b|\\bfrostgpt\\b|\\bfrostai\\b/i.test(query);
+  return /\bfrost\s*(?:gpt|ai)\b|\bfrostgpt\b|\bfrostai\b/i.test(query);
 }
 
 function officialProjectResults() {
