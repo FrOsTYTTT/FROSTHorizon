@@ -23,7 +23,7 @@ function showNotice(message, type = "info") {
 }
 
 function isFrostProjectQuery(query) {
-  return /\\bfrost\\s*(?:gpt|ai)\\b|\\bfrostgpt\\b|\\bfrostai\\b/i.test(query);
+  return /\bfrost\s*(?:gpt|ai)\b|\bfrostgpt\b|\bfrostai\b/i.test(query);
 }
 
 function showProjectCard(query) {
@@ -100,7 +100,7 @@ async function runSearch(query) {
     if (!response.ok) throw new Error(data.error || "Search failed. Please try again.");
     const results = Array.isArray(data.results) ? data.results : [];
     renderResults(results);
-    showNotice(results.length ? `About ${results.length} web results` : "No results came back. Try another search.");
+    showNotice(data.notice || (results.length ? `About ${results.length} web results` : "No results came back. Try another search."));
     if (!results.length) {
       overviewText.textContent = "There were not enough search results to create an overview. Try a different query.";
       overviewStatus.textContent = "NO SOURCES";
