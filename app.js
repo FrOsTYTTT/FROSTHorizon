@@ -6,12 +6,12 @@ const overviewText = document.querySelector("#overviewText");
 const overviewStatus = document.querySelector("#overviewStatus");
 const overviewSources = document.querySelector("#overviewSources");
 const resultsQuery = document.querySelector("#resultsQuery");
+const projectCard = document.querySelector("#projectCard");
 const searchButton = searchForm?.querySelector('button[type="submit"]');
 
 const params = new URLSearchParams(window.location.search);
 const initialQuery = (params.get("q") || "").trim();
 const isResultsPage = Boolean(resultsList && overviewText);
-
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
@@ -20,6 +20,15 @@ function showNotice(message, type = "info") {
   searchNotice.textContent = message;
   searchNotice.dataset.type = type;
   searchNotice.hidden = false;
+}
+
+function isFrostProjectQuery(query) {
+  return /\\bfrost\\s*(?:gpt|ai)\\b|\\bfrostgpt\\b|\\bfrostai\\b/i.test(query);
+}
+
+function showProjectCard(query) {
+  if (!projectCard) return;
+  projectCard.hidden = !isFrostProjectQuery(query);
 }
 
 function renderResults(results) {
@@ -71,6 +80,7 @@ function renderOverviewSources(results) {
 async function runSearch(query) {
   searchInput.value = query;
   resultsQuery.textContent = `Results for “${query}”`;
+  showProjectCard(query);
   overviewText.textContent = "FROSTAI is preparing an overview of your search...";
   overviewStatus.textContent = "GENERATING";
   showNotice("Searching the web...");
@@ -135,6 +145,7 @@ if (searchForm && !isResultsPage) {
 if (isResultsPage) {
   if (initialQuery) runSearch(initialQuery);
   else {
+    showProjectCard("");
     overviewText.textContent = "Enter a search above to generate an AI overview.";
     overviewStatus.textContent = "READY";
   }
