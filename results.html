@@ -22,13 +22,29 @@
   </header>
   <main class="results-main">
     <p class="results-query" id="resultsQuery"></p>
+    <section class="project-card" id="projectCard" aria-label="Official FROSTGPT project" hidden>
+      <div class="project-card-kicker"><span aria-hidden="true">❄</span> OFFICIAL PROJECT</div>
+      <div class="project-card-main">
+        <div class="project-card-mark" aria-hidden="true">F</div>
+        <div class="project-card-copy">
+          <h1>FROSTGPT™</h1>
+          <p class="project-card-subtitle">Your AI workspace, created by FrOsTAI.</p>
+          <p class="project-card-description">Explore FROSTGPT™, an independently developed AI workspace with conversational AI features and its own evolving project ecosystem.</p>
+          <div class="project-card-links">
+            <a href="https://frostgptai.pages.dev/" target="_blank" rel="noopener noreferrer">Open FROSTGPT™</a>
+            <a href="https://www.frostai.fs.kg/" target="_blank" rel="noopener noreferrer">FROSTAI website</a>
+            <a href="https://github.com/FrOsTYTTT/FROSTGPT" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="overview-card" id="overviewCard" aria-live="polite">
       <div class="overview-label"><span class="sparkle" aria-hidden="true">✧</span> FROSTAI Overview™ <span class="overview-status" id="overviewStatus">GENERATING</span></div>
       <p class="overview-text" id="overviewText">FROSTAI is preparing an overview of your search...</p>
       <div class="overview-sources" id="overviewSources"></div>
     </section>
     <section class="web-results" aria-label="Web search results">
-      <h1 class="web-results-heading">Web results</h1>
+      <h2 class="web-results-heading">Web results</h2>
       <div class="notice" id="searchNotice" hidden></div>
       <div id="resultsList" class="results-list"></div>
     </section>
