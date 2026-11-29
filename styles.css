@@ -79,3 +79,14 @@ footer{min-height:54px;padding:15px 30px;border-top:1px solid #1d2d43;display:fl
   footer{padding:14px 17px;flex-direction:column;align-items:flex-start}
 }
 @media(max-width:380px){.brand{font-size:15px}.search-button{padding:0 11px}.search-form{gap:6px}}
+
+
+/* Compact Google-style search header after a query is submitted. */
+body.search-active .hero{min-height:0;padding:20px 30px 18px;display:flex;flex-direction:row;justify-content:flex-start;text-align:left}
+body.search-active .hero-logo,body.search-active .tagline,body.search-active .search-note{display:none}
+body.search-active .search-form{width:min(680px,100%);height:54px;margin:0}
+body.search-active .results-section{margin-top:8px}
+@media(max-width:650px){
+  body.search-active .hero{padding:14px 16px 16px}
+  body.search-active .search-form{height:50px}
+}
