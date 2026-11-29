@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d18">
   <meta name="description" content="FROST Horizon™ — explore the web with a clean search experience and FROSTAI Overview™.">
-  <title>FROST Horizon™ — Explore beyond</title>
+  <title>FROST Horizon™ — Search the web</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -19,38 +19,50 @@
       <span class="frost-intro-caption">Official Search Engine - FROST</span>
     </div>
   </section>
+
   <header class="topbar">
-    <a class="brand" href="./" aria-label="FROST Horizon home"><span class="brand-mark">❄</span><span>FROST <strong>Horizon</strong><sup>™</sup></span></a>
-    <a class="about-link" href="#about">About</a>
+    <a class="brand" href="./" aria-label="FROST Horizon home">
+      <span class="brand-mark" aria-hidden="true">❄</span>
+      <span>FROST<span class="brand-accent">Horizon</span><sup>™</sup></span>
+    </a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+    </nav>
   </header>
+
   <main>
     <section class="hero" aria-labelledby="page-title">
-      <div class="eyebrow"><span class="status-dot"></span> A new way to explore</div>
-      <h1 id="page-title">Find your <span>horizon.</span></h1>
-      <p class="tagline">A clearer window to the web.</p>
+      <a class="hero-logo" href="./" aria-label="FROST Horizon home">
+        <span class="hero-snowflake" aria-hidden="true">❄</span>
+        <h1 id="page-title">FROST<span>Horizon</span><sup>™</sup></h1>
+      </a>
+      <p class="tagline">Search beyond the ordinary.</p>
+
       <form class="search-form" id="searchForm" role="search">
         <label class="sr-only" for="searchInput">Search the web</label>
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" name="q" type="search" placeholder="Search anything..." autocomplete="off" required maxlength="400">
-        <button type="submit" class="search-button">Search <span aria-hidden="true">→</span></button>
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </span>
+        <input id="searchInput" name="q" type="search" placeholder="Search the web..." autocomplete="off" required maxlength="400">
+        <button type="submit" class="search-button">Search</button>
       </form>
-      <p class="search-note">Search the web with FROST Horizon™.</p>
+      <p class="search-note">Powered by FROST Horizon™</p>
     </section>
+
     <section class="results-section" id="resultsSection" aria-live="polite" hidden>
-      <div class="results-heading"><span>SEARCH</span><h2 id="resultsTitle">Results</h2></div>
-      <div class="notice" id="searchNotice"></div>
+      <h2 class="sr-only" id="resultsTitle">Search results</h2>
+      <div class="notice" id="searchNotice" hidden></div>
       <section class="overview-card" id="overviewCard">
-        <div class="overview-label"><span class="sparkle">✧</span> FROSTAI Overview™ <span class="coming-soon">COMING SOON</span></div>
-        <p>AI-powered summaries with source links are in development. Search results are available now.</p>
+        <div class="overview-label"><span class="sparkle" aria-hidden="true">✧</span> FROSTAI Overview™ <span class="coming-soon">COMING SOON</span></div>
+        <p>AI-powered summaries with source links are in development. Search results are available below.</p>
       </section>
-      <div id="resultsList"></div>
-    </section>
-    <section class="features" id="about">
-      <article class="feature-card"><span class="feature-icon">⌕</span><h2>Explore the web</h2><p>A focused search experience designed to help you find what matters.</p></article>
-      <article class="feature-card"><span class="feature-icon">✧</span><h2>FROSTAI Overview™</h2><p>AI-assisted summaries with links to the sources behind the information.</p></article>
-      <article class="feature-card"><span class="feature-icon">❄</span><h2>Made by FROST</h2><p>An independent project built to make discovering information feel simpler.</p></article>
+      <div id="resultsList" class="results-list"></div>
     </section>
   </main>
-  <footer><span>© <span id="year"></span> FROST Horizon™</span><span>Independent project · Built for discovery</span></footer>
+
+  <footer id="about">
+    <span>© <span id="year"></span> FROST Horizon™</span>
+    <span>Independent search project · Built by FROST</span>
+  </footer>
 </body>
 </html>
