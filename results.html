@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="FROST Horizon™ search results and FROSTAI Overview™.">
+  <title>Search results — FROST Horizon™</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="results-page">
+  <header class="results-topbar">
+    <a class="brand" href="./" aria-label="FROST Horizon home"><span class="brand-mark" aria-hidden="true">❄</span><span>FROST<span class="brand-accent">Horizon</span><sup>™</sup></span></a>
+    <form class="search-form results-search-form" id="searchForm" action="results.html" method="get" role="search">
+      <label class="sr-only" for="searchInput">Search the web</label>
+      <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span>
+      <input id="searchInput" name="q" type="search" placeholder="Search the web..." autocomplete="off" required maxlength="400">
+      <button type="submit" class="search-button">Search</button>
+    </form>
+  </header>
+  <main class="results-main">
+    <p class="results-query" id="resultsQuery"></p>
+    <section class="overview-card" id="overviewCard" aria-live="polite">
+      <div class="overview-label"><span class="sparkle" aria-hidden="true">✧</span> FROSTAI Overview™ <span class="overview-status" id="overviewStatus">GENERATING</span></div>
+      <p class="overview-text" id="overviewText">FROSTAI is preparing an overview of your search...</p>
+      <div class="overview-sources" id="overviewSources"></div>
+    </section>
+    <section class="web-results" aria-label="Web search results">
+      <h1 class="web-results-heading">Web results</h1>
+      <div class="notice" id="searchNotice" hidden></div>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> FROST Horizon™</span><span>Independent search project · Built by FROST</span></footer>
+</body>
+</html>
